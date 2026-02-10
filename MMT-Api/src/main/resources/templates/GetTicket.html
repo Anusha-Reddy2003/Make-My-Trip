@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MakeMyTrip</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    <div class="container mt-5">
+     <h1 class="text-center mb-4">
+       Book Your Tickets Now!
+    </h1>
+     <div class="row justify-content-center">
+     <div class="col-md-6">
+
+            <div class="card shadow">
+                <div class="card-body">
+     
+    <h3 th:text="${message}" class="text-light bg-success"></h3>
+    <form th:action="@{/send}" th:object="${passenger}" method="POST">
+      
+      <div class="form-group">
+      <label for="pName">Passenger Name:</label>
+      <input type="text" class="form-control" id="pName" th:field="*{pName}">
+      </div>
+      
+      <div class="form-group">
+      <label for="journeyDate">Journey Date</label>
+      <input type="date" class="form-control" id="journeyDate" th:field="*{journeyDate}">
+      </div>
+      
+      <div class="form-group">
+      <label for="pFrom">Source City:</label>
+      <input type="text" class="form-control" id="pFrom" th:field="*{pFrom}">
+      </div>
+      
+      <div class="form-group">
+      <label for="pTo">Destination City:</label>
+      <input type="text" class="form-control" id="pTo" th:field="*{pTo}">
+      </div>
+      
+      <div class="form-group">
+      <label for="trainNum">Train Number:</label>
+      <input type="text" class="form-control" id="trainNum" th:field="*{trainNum}">
+      </div>
+      
+      <div class="d-grid gap-3">
+      <button type="submit" class="btn btn-success">Book Ticket</button>
+      <a href="getTicket" class="btn btn-warning">View Ticket</a>
+      </div>
+    </form>
+    </div>
+    </div>
+    </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
